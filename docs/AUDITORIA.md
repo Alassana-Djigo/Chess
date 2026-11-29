@@ -200,3 +200,23 @@ jogador os publicar (o Magnus não publica).
 - Os nomes de utilizador resolvem-se pelas contas ligadas; os restantes ficam como jogadores
   mínimos. Ligá-los a jogadores da FIDE (por nome e título) é trabalho por fazer.
 - O confronto mostra, em `Titled Tuesday`, os pontos e a posição nas últimas cinco edições.
+
+## 16. Partida animada
+
+`/partidas/<id>/` toca os lances de uma partida num tabuleiro SVG animado. O servidor lê o PGN com
+`python-chess` (`web/replay.py`) e entrega, para cada lance, o que se moveu e para onde, o que foi
+capturado (a casa conta para o *en passant*), a torre de um roque, a promoção e o relógio. O
+tabuleiro (`web/static/web/replay.js`) é JavaScript puro, sem bibliotecas.
+
+- **Peças:** escolhi o conjunto Chessnut (Apache 2.0) em vez do clássico `cburnett`, que o ficheiro
+  `COPYING.md` do Lichess lista como GPLv2+, uma licença mais difícil de cumprir num produto que
+  pode vir a ser comercial. A atribuição está em `web/static/web/pieces-NOTICE.txt`.
+- **python-chess é GPL-3.0+.** Servir páginas não é distribuir, mas convém lembrar isto se o
+  programa algum dia for distribuído.
+- **Verificado num browser a sério:** 18 avanços e 18 recuos comparados com as posições calculadas
+  pelo servidor (incluindo *en passant*, promoção com captura e os dois roques), saltos pela
+  lista, virar o tabuleiro, teclado, reprodução automática, relógios e páginas de erro.
+- **Não verificado:** o movimento das peças a olho (as capturas de ecrã foram tiradas com as
+  transições desligadas, por causa do que se descobriu no ponto 10), o Firefox e o Safari, e
+  partidas reais com PGN invulgares.
+- Só os primeiros 600 lances de uma partida são mostrados.

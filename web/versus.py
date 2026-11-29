@@ -96,6 +96,7 @@ class MeetingRow:
     category_label: str
     online: bool
     url: str
+    match_id: int
 
 
 @dataclass(frozen=True)
@@ -116,18 +117,27 @@ def head_to_head(a: Player, b: Player, recent: int = 5) -> HeadToHead:
         .exclude(outcome=Outcome.ONGOING)
         .order_by("-date", "-id")
         .values_list(
-            "player_white_id", "outcome", "time_category", "online", "date", "source", "external_id"
+            "id",
+            "player_white_id",
+            "outcome",
+            "time_category",
+            "online",
+            "date",
+            "source",
+            "external_id",
         )
     )
     overall, otb, online = Tally(), Tally(), Tally()
     meetings = []
-    for white_id, outcome, category, is_online, day, source, external_id in games:
+    for match_id, white_id, outcome, category, is_online, day, source, external_id in games:
         result = result_for(outcome, white_id == a.pk)
         overall.add(result)
         (online if is_online else otb).add(result)
         if len(meetings) < recent:
             url = f"https://lichess.org/{external_id}" if source == Source.LICHESS else ""
-            meetings.append(MeetingRow(day, result, CATEGORY_LABELS[category], is_online, url))
+            meetings.append(
+                MeetingRow(day, result, CATEGORY_LABELS[category], is_online, url, match_id)
+            )
     return HeadToHead(overall, otb, online, meetings)
 
 

@@ -1,0 +1,56 @@
+/* Página da partida: tabuleiro animado, controlos e lista de lances. */
+.game { max-width: 78rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+.gamehead h1 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15em .5em; font: 900 clamp(2.2rem, 6vw, 4.5rem)/.92 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.gamehead h1 em { font-style: normal; opacity: .5; }
+.gamemeta { margin: .8rem 0 0; opacity: .85; }
+.result { font: 900 1.6rem/1 "Big Shoulders Display", Impact, sans-serif; color: var(--accent); }
+
+.replay { display: grid; grid-template-columns: minmax(0, 42rem) minmax(16rem, 1fr); gap: 2.5rem; margin-top: 2.25rem; align-items: start; }
+.boardcol { display: flex; flex-direction: column; gap: .5rem; }
+.replay.flipped .boardcol { flex-direction: column-reverse; }
+.pbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.pbar .who { font-weight: 700; }
+.pbar .elo { margin-left: .6rem; opacity: .7; font-size: .9rem; }
+.pbar .clock { min-width: 5rem; text-align: right; font: 900 1.7rem/1 "Big Shoulders Display", Impact, sans-serif; font-variant-numeric: tabular-nums; }
+
+.board { width: 100%; aspect-ratio: 1; background: #2f2f35; }
+.board svg { display: block; width: 100%; height: 100%; }
+.sq-l { fill: #e8dfc9; }
+.sq-d { fill: #8f8873; }
+.hl { fill: rgba(200, 162, 74, .62); }
+.board text { font: 700 17px "DM Sans", system-ui, sans-serif; pointer-events: none; }
+.co-l { fill: #e8dfc9; }
+.co-d { fill: #8f8873; }
+.piece { transition: transform .24s cubic-bezier(.3, .7, .2, 1); will-change: transform; }
+.piece.captured { animation: fade-out .28s ease forwards; }
+@keyframes fade-out { to { opacity: 0; } }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.controls button, .controls select { height: 2.9rem; min-width: 2.9rem; padding: 0 .6rem; color: var(--ivory); background: transparent; border: 1px solid rgba(237, 230, 214, .5); border-radius: 0; font: 500 .95rem "DM Sans", system-ui, sans-serif; cursor: pointer; }
+.controls button:hover:not(:disabled) { background: rgba(237, 230, 214, .12); }
+.controls button:disabled { opacity: .35; cursor: default; }
+.controls button svg { width: 1.3rem; height: 1.3rem; fill: currentColor; vertical-align: middle; }
+.controls .play { background: var(--ivory); color: var(--ebony); border-color: var(--ivory); }
+.controls .play:hover:not(:disabled) { background: #fff; }
+.controls .play .i-pause { display: none; }
+.controls .play[aria-pressed="true"] .i-play { display: none; }
+.controls .play[aria-pressed="true"] .i-pause { display: inline; }
+.controls .counter { margin-left: auto; opacity: .75; font-variant-numeric: tabular-nums; }
+.controls select option { color: #2b2b30; }
+
+.moves { list-style: none; margin: 1rem 0 0; padding: 0; max-height: 26rem; overflow-y: auto; display: grid; grid-template-columns: 2.6rem 1fr 1fr; gap: .1rem .3rem; font-variant-numeric: tabular-nums; }
+.moves li { display: contents; }
+.moves .n { padding: .3rem 0; opacity: .6; }
+.moves button { text-align: left; padding: .3rem .5rem; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
+.moves button:hover { background: rgba(237, 230, 214, .12); }
+.moves button[aria-current="true"] { background: var(--accent); color: var(--ebony); font-weight: 700; }
+.keys, .credit { margin: 1rem 0 0; font-size: .85rem; opacity: .7; }
+.credit { margin-top: 3rem; }
+
+@media (max-width: 860px) {
+  .replay { grid-template-columns: 1fr; gap: 1.5rem; }
+  .moves { max-height: 14rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece, .piece.captured { transition: none; animation: none; }
+}

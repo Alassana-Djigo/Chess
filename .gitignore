@@ -27,3 +27,7 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Copias da base de dados (contem tudo): nunca no Git
+*.sql
+*.dump

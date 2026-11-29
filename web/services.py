@@ -181,6 +181,7 @@ class GameRow:
     eco: str
     opening: str
     url: str
+    match_id: int
 
 
 def recent_games(player: Player, limit: int = 20) -> list[GameRow]:
@@ -206,6 +207,7 @@ def recent_games(player: Player, limit: int = 20) -> list[GameRow]:
                 url=f"https://lichess.org/{match.external_id}"
                 if match.source == Source.LICHESS and match.external_id
                 else "",
+                match_id=match.pk,
             )
         )
     return rows

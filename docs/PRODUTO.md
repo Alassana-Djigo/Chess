@@ -23,5 +23,6 @@ Decisões de Outubro de 2026. Num chat novo, pede para ler este ficheiro no GitH
 - (feito) Ecrã de confronto entre dois jogadores (`/confronto/`), com o visual aprovado. Falta o carregamento com progresso real e as fotografias.
 - (feito) Adaptador da Chess.com (`sync_chesscom`): perfil, fotografia, ratings rápido e blitz, partidas e Titled Tuesday. O Titled Tuesday pelo nome está por confirmar na primeira chamada real.
 - (feito) Classificações do Titled Tuesday (`sync_titled_tuesday`) e secção no confronto. Falta ligar os jogadores mínimos (só com nome de utilizador) aos jogadores da FIDE.
+- (feito) Partida animada (`/partidas/<id>/`): tabuleiro, lista de lances, relógios e controlos. Falta a análise por motor e mostrar a partida em directo.
 - Guardar o número de lances de cada partida, para os recordes de duração.
 - Escolher a fonte das partidas presenciais e dos jogadores históricos.
