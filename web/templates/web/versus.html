@@ -75,7 +75,7 @@
         {% for meeting in h2h.recent %}
         <li><span class="res res-{{ meeting.result }}">{% if meeting.result == "W" %}V{% elif meeting.result == "D" %}E{% else %}D{% endif %}</span>
           <span>{{ meeting.date|date:"d/m/Y" }} · {{ meeting.category_label }} · {% if meeting.online %}online{% else %}presencial{% endif %}</span>
-          {% if meeting.url %}<a href="{{ meeting.url }}" rel="noopener noreferrer">Lichess</a>{% endif %}</li>
+          <a href="{% url 'game_detail' meeting.match_id %}">Ver partida</a>{% if meeting.url %} · <a href="{{ meeting.url }}" rel="noopener noreferrer">Lichess</a>{% endif %}</li>
         {% endfor %}
       </ul>
     </section>

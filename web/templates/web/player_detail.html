@@ -119,7 +119,7 @@
           </td>
           <td>{{ game.category_label }}</td>
           <td>{% if game.eco %}<span class="muted">{{ game.eco }}</span> {% endif %}{{ game.opening|default:"–" }}</td>
-          <td>{% if game.url %}<a href="{{ game.url }}" rel="noopener noreferrer">Lichess</a>{% endif %}</td>
+          <td><a href="{% url 'game_detail' game.match_id %}">Ver</a>{% if game.url %} · <a href="{{ game.url }}" rel="noopener noreferrer">Lichess</a>{% endif %}</td>
         </tr>
         {% endfor %}
       </tbody>

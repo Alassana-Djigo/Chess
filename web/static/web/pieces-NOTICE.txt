@@ -1,0 +1,5 @@
+Pecas de xadrez: conjunto "Chessnut", de Alexis Luengas.
+Licenca: Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Origem: https://github.com/LexLuengas/chessnut-pieces, tal como distribuido no repositorio do
+Lichess (lichess-org/lila, public/piece/chessnut).
+Alteracoes: os 12 ficheiros SVG foram reunidos num so ficheiro (pieces.svg), sem mais alteracoes.

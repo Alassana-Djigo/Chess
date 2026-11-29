@@ -182,6 +182,23 @@ desempates (empatados partilham a posição). Os jogadores sem conta ligada fica
 mínimos, como os adversários das partidas. No confronto, a secção «Titled Tuesday» mostra os
 pontos e a posição de cada um nas últimas edições.
 
+## Ver uma partida
+
+Em `/partidas/<id>/` abre-se qualquer partida que tenha os lances guardados: o tabuleiro anima as
+peças, com a lista de lances, os relógios (quando o PGN os traz) e os controlos (início, anterior,
+reproduzir, seguinte, fim, virar o tabuleiro e velocidade). Teclas: ← e → andam um lance, espaço
+reproduz ou pausa, `F` vira o tabuleiro, Home e End vão ao início e ao fim. Um endereço com
+`?ply=12` abre no lance 12. As partidas aparecem ligadas à ficha do jogador e ao confronto.
+
+Os lances são lidos no servidor com a biblioteca `python-chess` (licença GPL-3.0+). A GPL só obriga
+a partilhar o código se distribuíres o programa (servir páginas não conta); se algum dia o
+distribuíres ou o vendes como produto instalável, revê isto. O tabuleiro é JavaScript puro.
+
+As peças são o conjunto **Chessnut**, de Alexis Luengas, com licença Apache 2.0 (ver
+`web/static/web/pieces-NOTICE.txt`). Não se usam peças, cores de tabuleiro nem sons da Chess.com,
+que o proíbe. Depois de fazeres `git pull`, corre `pip install -r requirements.txt` (há uma
+dependência nova).
+
 ## Qualidade
 
 ```bash

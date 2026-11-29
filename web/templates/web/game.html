@@ -1,0 +1,47 @@
+{% extends "web/stage_base.html" %}
+{% load static %}
+{% block title %}{{ match.player_white.display_name }} × {{ match.player_black.display_name }} · Chess Stats{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'web/replay.css' %}">
+<main class="game">
+  <header class="gamehead">
+    <h1><span>{{ match.player_white.display_name }}</span> <em>×</em> <span>{{ match.player_black.display_name }}</span></h1>
+    <p class="gamemeta"><strong class="result">{{ result }}</strong> · {{ match.date|date:"d/m/Y" }} · {{ category }}{% if time_control %} {{ time_control }}{% endif %} · {% if match.online %}online{% else %}presencial{% endif %}{% if match.opening %} · {% if match.eco %}{{ match.eco }} {% endif %}{{ match.opening }}{% endif %}{% if match.tournament %} · {{ match.tournament.name }}{% endif %}{% if source_url %} · <a href="{{ source_url }}" rel="noopener noreferrer">ver no site de origem</a>{% endif %}</p>
+  </header>
+
+  {% if replay %}
+  <section class="replay" data-replay data-pieces="{% static 'web/pieces.svg' %}" data-base="{{ match.time_base|default_if_none:'' }}">
+    <div class="boardcol">
+      <div class="pbar"><span><span class="who">{{ match.player_black.display_name }}</span>{% if match.black_elo %}<span class="elo">{{ match.black_elo }}</span>{% endif %}</span><span class="clock" data-clock="b"></span></div>
+      <div class="board"><svg viewBox="0 0 800 800" role="img" aria-label="Tabuleiro da partida"></svg></div>
+      <div class="pbar"><span><span class="who">{{ match.player_white.display_name }}</span>{% if match.white_elo %}<span class="elo">{{ match.white_elo }}</span>{% endif %}</span><span class="clock" data-clock="w"></span></div>
+    </div>
+
+    <aside>
+      <div class="controls" role="group" aria-label="Controlos da partida">
+        <button type="button" data-act="first" aria-label="Ir ao início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM19 5v14L8 12z"/></svg></button>
+        <button type="button" data-act="prev" aria-label="Lance anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L5 12z"/></svg></button>
+        <button type="button" class="play" data-act="play" aria-label="Reproduzir" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <button type="button" data-act="next" aria-label="Lance seguinte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button type="button" data-act="last" aria-label="Ir ao fim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l11-7zM17 5h2v14h-2z"/></svg></button>
+        <button type="button" data-act="flip" aria-label="Virar o tabuleiro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 4 8h3v7h2V8h3zM16 20l4-4h-3V9h-2v7h-3z"/></svg></button>
+        <select data-speed aria-label="Velocidade"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <span class="counter" aria-live="off"></span>
+      </div>
+      <ol class="moves">
+        {% for pair in pairs %}
+        <li><span class="n">{{ pair.number }}.</span>{% if pair.white %}<button type="button" data-ply="{{ pair.white.ply }}">{{ pair.white.san }}</button>{% else %}<span></span>{% endif %}{% if pair.black %}<button type="button" data-ply="{{ pair.black.ply }}">{{ pair.black.san }}</button>{% else %}<span></span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+      <p class="keys">Teclas: ← e → andam um lance, espaço reproduz ou pausa, F vira o tabuleiro.</p>
+      {% if replay.incomplete %}<p class="keys">Só estão aqui os lances que foi possível ler desta partida.</p>{% endif %}
+    </aside>
+  </section>
+  {{ replay|json_script:"replay-data" }}
+  <script src="{% static 'web/replay.js' %}" defer></script>
+  {% else %}
+  <p class="empty">Esta partida não tem lances guardados, ou não foi possível lê-los, por isso não há tabuleiro para animar.</p>
+  {% endif %}
+  <p class="credit">Peças: Chessnut, de Alexis Luengas (licença Apache 2.0).</p>
+</main>
+{% endblock %}
