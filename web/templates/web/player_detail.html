@@ -110,7 +110,7 @@
       <tbody>
         {% for game in games %}
         <tr>
-          <td>{{ game.date|date:"d/m/Y" }}</td>
+          <td><a href="{% url 'game_detail' game.match_id %}" title="Ver a partida">{{ game.date|date:"d/m/Y" }}</a></td>
           <td>{% include "web/_result.html" with result=game.result %}</td>
           <td><span class="square {{ game.color }}" title="{% if game.color == 'white' %}Brancas{% else %}Pretas{% endif %}"></span></td>
           <td>
@@ -118,8 +118,8 @@
             {% if game.opponent_rating %}<span class="muted">({{ game.opponent_rating }})</span>{% endif %}
           </td>
           <td>{{ game.category_label }}</td>
-          <td>{% if game.eco %}<span class="muted">{{ game.eco }}</span> {% endif %}{{ game.opening|default:"–" }}</td>
-          <td><a href="{% url 'game_detail' game.match_id %}">Ver</a>{% if game.url %} · <a href="{{ game.url }}" rel="noopener noreferrer">Lichess</a>{% endif %}</td>
+          <td class="opening">{% if game.eco %}<span class="muted">{{ game.eco }}</span> {% endif %}{{ game.opening|default:"–" }}</td>
+          <td>{% if game.url %}<a href="{{ game.url }}" rel="noopener noreferrer">Lichess</a>{% endif %}</td>
         </tr>
         {% endfor %}
       </tbody>

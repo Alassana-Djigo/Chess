@@ -74,6 +74,7 @@ table.data { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .data tbody tr:last-child > * { border-bottom: 0; }
 .data tbody th { font-weight: 500; }
 .data td.num, .data th.num { text-align: right; }
+.data td.opening { white-space: normal; min-width: 11rem; }
 .title { font-weight: 700; font-size: .8em; letter-spacing: .03em; color: var(--muted); }
 
 /* Ficha do jogador */
