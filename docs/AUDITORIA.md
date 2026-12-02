@@ -220,3 +220,15 @@ tabuleiro (`web/static/web/replay.js`) é JavaScript puro, sem bibliotecas.
   transições desligadas, por causa do que se descobriu no ponto 10), o Firefox e o Safari, e
   partidas reais com PGN invulgares.
 - Só os primeiros 600 lances de uma partida são mostrados.
+
+## 17. A ligação à partida escondida na ficha do jogador
+
+Na ficha do Hikaru o botão «Ver» não aparecia: a tabela das partidas recentes não parte linhas e
+os nomes de aberturas da Chess.com são compridos (`Reti Opening Nimzowitsch Larsen Attack...4.g3
+e6`), por isso a tabela ficava mais larga do que a caixa (1010 px em 918 px) e a última coluna ia
+parar fora da vista. Medido num browser. Só tinha testado com nomes curtos.
+
+- A data de cada partida passou a ser a ligação (primeira coluna, nunca escondida).
+- A abertura pode partir linha (`white-space: normal`): no computador a tabela passa a caber.
+- No telemóvel a tabela ainda desliza na horizontal, mas a ligação está à vista.
+- A coluna da direita fica só com a ligação ao site de origem (Lichess).
