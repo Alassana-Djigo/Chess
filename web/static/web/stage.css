@@ -123,3 +123,21 @@
 @media (prefers-reduced-motion: reduce) {
   .num, .rise-l, .rise-r, .vrow, .bar i, .insight { animation: none; }
 }
+
+/* Recordes */
+.big-title { font-size: clamp(3rem, 8vw, 6rem); margin: 0; }
+.records .lead { margin: .8rem 0 2rem; }
+.records .chips { margin-bottom: 1rem; }
+.records code { font-size: .9em; }
+.ranking { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid rgba(237, 230, 214, .35); }
+.ranking li { display: grid; grid-template-columns: 2rem 7.5rem 1fr; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid rgba(237, 230, 214, .2); }
+.ranking .rank { opacity: .55; font-variant-numeric: tabular-nums; }
+.ranking .fig { font: 900 2.6rem/1 "Big Shoulders Display", Impact, sans-serif; text-align: right; font-variant-numeric: tabular-nums; }
+.ranking .fig small { display: block; margin-top: .15rem; font: 400 .72rem/1.2 "DM Sans", system-ui, sans-serif; opacity: .7; }
+.ranking li:first-child .fig { color: var(--accent); }
+.ranking .info a { font-weight: 700; }
+.ranking .info small { display: block; margin-top: .15rem; opacity: .75; }
+@media (max-width: 800px) {
+  .ranking li { grid-template-columns: 1.5rem 5.5rem 1fr; gap: .6rem; }
+  .ranking .fig { font-size: 2.1rem; }
+}

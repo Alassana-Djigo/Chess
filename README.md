@@ -199,6 +199,20 @@ As peças são o conjunto **Chessnut**, de Alexis Luengas, com licença Apache 2
 que o proíbe. Depois de fazeres `git pull`, corre `pip install -r requirements.txt` (há uma
 dependência nova).
 
+## Recordes
+
+Em `/recordes/` aparecem quatro listas das partidas que já estão na base de dados: os **xeque-mates
+mais rápidos**, as **partidas mais longas**, as **maiores surpresas** (vitórias de quem tinha menos
+rating, pela diferença) e as **partidas com os ratings mais altos**. Filtra-se por ritmo (clássico,
+rápido, blitz, bullet) e por modo (presencial ou online), por exemplo
+`/recordes/?ritmo=blitz&modo=online`. Cada linha liga à partida animada.
+
+Não são recordes mundiais: só contam as partidas importadas, e crescem com elas. O número de lances
+e o xeque-mate calculam-se do PGN quando a partida é gravada. Para as partidas que já tinhas antes
+desta funcionalidade, corre uma vez:
+
+    python manage.py fill_match_stats
+
 ## Qualidade
 
 ```bash

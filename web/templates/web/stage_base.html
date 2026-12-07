@@ -17,6 +17,7 @@
       <a href="{% url 'home' %}">Activos</a>
       <a href="{% url 'historic_players' %}">Todos os tempos</a>
       <a href="{% url 'versus_form' %}"{% block nav_versus %}{% endblock %}>Confronto</a>
+      <a href="{% url 'records' %}"{% block nav_records %}{% endblock %}>Recordes</a>
     </nav>
   </header>
   {% block content %}{% endblock %}
