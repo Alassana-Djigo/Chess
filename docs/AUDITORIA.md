@@ -232,3 +232,23 @@ parar fora da vista. Medido num browser. Só tinha testado com nomes curtos.
 - A abertura pode partir linha (`white-space: normal`): no computador a tabela passa a caber.
 - No telemóvel a tabela ainda desliza na horizontal, mas a ligação está à vista.
 - A coluna da direita fica só com a ligação ao site de origem (Lichess).
+
+## 18. Recordes
+
+`/recordes/` mostra quatro listas sobre as partidas importadas, com filtros de ritmo e de modo.
+
+- Cada partida guarda `plies` (meios-lances) e `checkmate`, contados do PGN ao gravar
+  (`matches/pgn.py`). Um PGN que não se lê por inteiro não é contado: aparecer nos recordes com um
+  comprimento errado seria pior do que não aparecer.
+- Um lance, como o xadrez conta, são dois meios-lances: `(plies + 1) // 2`.
+- O xeque-mate vem da posição final da linha principal (`is_checkmate`). Desistências e abandonos
+  não contam como mate; por isso «mais rápidos» só considera mates: as partidas curtíssimas por
+  abandono seriam só ruído.
+- Surpresas: só vitórias, com os dois ratings conhecidos, pela diferença para o adversário na
+  altura. Empates não contam.
+- `update_or_create` (a importação) só grava os campos que lhe dizem, por isso as partidas que já
+  existiam antes desta mudança não são contadas sozinhas: `fill_match_stats` conta-as.
+- A página diz em quantas partidas se baseia e avisa se há partidas por contar.
+- Verificado: 31 testes novos e a página num browser (computador e telemóvel), com partidas reais
+  curtas e longas. Os valores foram conferidos à mão (por exemplo, o mate do louco são 4
+  meios-lances, ou seja, 2 lances).

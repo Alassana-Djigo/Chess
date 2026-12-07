@@ -6,6 +6,8 @@ from core.choices import Outcome, Source, TimeCategory
 from player.models import Player
 from tournaments.models import Tournament
 
+from .pgn import analyse_pgn
+
 
 class Match(models.Model):
     player_white = models.ForeignKey(Player, on_delete=models.PROTECT, related_name="white_matches")
@@ -39,6 +41,10 @@ class Match(models.Model):
     opening = models.CharField(max_length=120, blank=True)
     white_elo = models.PositiveSmallIntegerField(null=True, blank=True)
     black_elo = models.PositiveSmallIntegerField(null=True, blank=True)
+    plies = models.PositiveSmallIntegerField(
+        null=True, blank=True, help_text="Half-moves in the game, counted from the PGN."
+    )
+    checkmate = models.BooleanField(default=False, help_text="The game ended in checkmate.")
 
     source = models.CharField(max_length=10, choices=Source, default=Source.MANUAL)
     external_id = models.CharField(max_length=64, blank=True)
@@ -64,3 +70,15 @@ class Match(models.Model):
 
     def __str__(self):
         return f"{self.player_white} vs {self.player_black} - {self.date}"
+
+    @property
+    def full_moves(self) -> int | None:
+        """Moves as chess counts them: one turn of each side is one move."""
+        return None if self.plies is None else (self.plies + 1) // 2
+
+    def save(self, *args, **kwargs):
+        if self.plies is None and self.pgn:
+            stats = analyse_pgn(self.pgn)
+            if stats:
+                self.plies, self.checkmate = stats
+        super().save(*args, **kwargs)

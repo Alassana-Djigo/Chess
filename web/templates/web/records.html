@@ -1,0 +1,37 @@
+{% extends "web/stage_base.html" %}
+{% block title %}Recordes · Chess Stats{% endblock %}
+{% block nav_records %} aria-current="page"{% endblock %}
+{% block content %}
+<main class="wrap records">
+  <h1 class="display big-title">Recordes</h1>
+  <p class="lead">O que de mais extremo há nas partidas que já temos. Não são recordes mundiais: crescem à medida que importamos mais partidas.</p>
+
+  <nav class="chips" aria-label="Filtrar por ritmo">
+    {% for key, label, url in ritmo_chips %}<a href="{{ url }}"{% if key == ritmo %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  <nav class="chips" aria-label="Filtrar por modo">
+    {% for key, label, url in modo_chips %}<a href="{{ url }}"{% if key == modo %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
+  <p class="hint">Com estes filtros há {{ total }} partida{{ total|pluralize }} na base de dados.{% if uncounted %} Faltam contar os lances de {{ uncounted }}: corre <code>python manage.py fill_match_stats</code>.{% endif %}</p>
+
+  {% for section in sections %}
+  <section class="block">
+    <h2 class="display">{{ section.title }}</h2>
+    <p class="hint">{{ section.hint }}</p>
+    {% if section.rows %}
+    <ol class="ranking">
+      {% for row in section.rows %}
+      <li>
+        <span class="rank">{{ forloop.counter }}</span>
+        <span class="fig">{{ row.figure }}<small>{{ row.caption }}</small></span>
+        <span class="info"><a href="{% url 'game_detail' row.match_id %}">{{ row.title }}</a><small>{{ row.detail }}</small></span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">Ainda não há partidas para este recorde com estes filtros.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}
