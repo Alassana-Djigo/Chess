@@ -174,6 +174,7 @@ class GamesTests(TestCase):
             black_elo=2700,
             source=Source.LICHESS,
             external_id="abc12345",
+            online=True,
         )
         self.play(self.rui, self.ana, Outcome.WHITE_WINS, date(2026, 10, 2), white_elo=2710)
 

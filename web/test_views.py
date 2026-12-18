@@ -98,6 +98,7 @@ class PlayerDetailTests(TestCase):
             black_elo=2750,
             source=Source.LICHESS,
             external_id="abc12345",
+            online=True,
         )
 
     def get(self, **params):

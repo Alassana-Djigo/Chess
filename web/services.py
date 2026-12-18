@@ -205,7 +205,7 @@ def recent_games(player: Player, limit: int = 20) -> list[GameRow]:
                 eco=match.eco,
                 opening=match.opening,
                 url=f"https://lichess.org/{match.external_id}"
-                if match.source == Source.LICHESS and match.external_id
+                if match.source == Source.LICHESS and match.external_id and match.online
                 else "",
                 match_id=match.pk,
             )

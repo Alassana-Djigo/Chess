@@ -17,7 +17,7 @@ RESULT_TEXT = {
 def _source_url(match: Match) -> str:
     if not match.external_id:
         return ""
-    if match.source == Source.LICHESS:
+    if match.source == Source.LICHESS and match.online:
         return f"https://lichess.org/{match.external_id}"
     if match.source == Source.CHESSCOM:
         return f"https://www.chess.com/game/live/{match.external_id}"

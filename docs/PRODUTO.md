@@ -26,4 +26,5 @@ Decisões de Outubro de 2026. Num chat novo, pede para ler este ficheiro no GitH
 - (feito) Partida animada (`/partidas/<id>/`): tabuleiro, lista de lances, relógios e controlos. Falta a análise por motor e mostrar a partida em directo.
 - (feito) Número de lances e xeque-mate guardados em cada partida (`plies`, `checkmate`).
 - (feito) Recordes (`/recordes/`): xeque-mates mais rápidos, partidas mais longas, maiores surpresas e ratings mais altos, com filtros de ritmo e modo. Faltam mais listas (por exemplo, vitórias e derrotas entre jogadores por ritmo) e dados presenciais.
-- Escolher a fonte das partidas presenciais e dos jogadores históricos.
+- (feito) Partidas presenciais por transmissões da Lichess (`sync_broadcast`), ligadas aos jogadores pelo número FIDE. Falta confirmar os cabeçalhos em uso real.
+- Escolher a fonte dos jogadores históricos, e uma segunda fonte de partidas presenciais para além das transmissões (que só cobrem os torneios que a Lichess retransmite).

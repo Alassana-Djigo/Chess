@@ -213,6 +213,33 @@ desta funcionalidade, corre uma vez:
 
     python manage.py fill_match_stats
 
+## Partidas presenciais (transmissões da Lichess)
+
+    python manage.py sync_broadcast https://lichess.org/broadcast/NOME/IDENTIFICADOR
+    python manage.py sync_broadcast --official 3
+
+A Lichess retransmite ao vivo torneios jogados sobre o tabuleiro (os Candidatos, olimpíadas,
+campeonatos). O comando importa as partidas de uma transmissão (o endereço dela, ou o
+identificador de 8 caracteres), de uma só ronda (`--round`, ou o endereço da ronda), ou das últimas
+N transmissões oficiais (`--official N`). Não precisa de token: só as rondas privadas o pedem.
+
+O PGN traz o **número FIDE** dos jogadores (quando os organizadores o conhecem). É por ele, e
+nunca pelo nome, que cada partida fica ligada ao jogador da FIDE certo. Quem ainda não existe na
+base de dados é criado com o seu número FIDE (e, mais tarde, `import_fide_players` completa-o).
+O ritmo vem do `TimeControl` do PGN; sem ele, o nome da transmissão decide («blitz», «rapid») e o
+resto conta como clássico. Uma partida ainda em curso fica guardada e é actualizada, com o número
+de lances, quando se volta a correr o comando. O comando diz no fim quantas partidas trazem os
+ratings e quantos jogadores ficaram ligados pelo número FIDE.
+
+O formato do torneio (suíço, todos contra todos, encontro) é uma **suposição** feita pela forma do
+evento: o PGN não o diz. As partidas presenciais aparecem em `/recordes/` com o filtro
+«Presencial», na ficha dos jogadores e no confronto.
+
+**Licença dos dados:** a ajuda da Lichess diz que as partidas das transmissões oficiais são
+descarregáveis publicamente; não encontrei uma frase que defina a licença dos PGN das
+transmissões. Para um projecto pessoal serve; se o site vier a ser comercial, confirma com a
+Lichess antes.
+
 ## Qualidade
 
 ```bash

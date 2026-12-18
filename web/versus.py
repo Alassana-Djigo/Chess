@@ -134,7 +134,8 @@ def head_to_head(a: Player, b: Player, recent: int = 5) -> HeadToHead:
         overall.add(result)
         (online if is_online else otb).add(result)
         if len(meetings) < recent:
-            url = f"https://lichess.org/{external_id}" if source == Source.LICHESS else ""
+            on_lichess = source == Source.LICHESS and is_online
+            url = f"https://lichess.org/{external_id}" if on_lichess else ""
             meetings.append(
                 MeetingRow(day, result, CATEGORY_LABELS[category], is_online, url, match_id)
             )
