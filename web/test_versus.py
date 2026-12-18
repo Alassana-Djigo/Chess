@@ -149,6 +149,7 @@ class HeadToHeadTests(TestCase):
                 date(2026, 2, day),
                 source=Source.LICHESS,
                 external_id=f"g{day}",
+                online=True,
             )
         recent = head_to_head(self.a, self.b).recent
         self.assertEqual(len(recent), 5)

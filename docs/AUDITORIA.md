@@ -252,3 +252,29 @@ parar fora da vista. Medido num browser. Só tinha testado com nomes curtos.
 - Verificado: 31 testes novos e a página num browser (computador e telemóvel), com partidas reais
   curtas e longas. Os valores foram conferidos à mão (por exemplo, o mate do louco são 4
   meios-lances, ou seja, 2 lances).
+
+## 19. Partidas presenciais (transmissões da Lichess)
+
+`sync_broadcast` importa partidas de torneios jogados sobre o tabuleiro e retransmitidos pela
+Lichess. Foi construído a partir da especificação oficial da API, **sem nunca ter corrido contra a
+Lichess**: o meu ambiente não a alcança.
+
+- O PGN traz `WhiteFideId` e `BlackFideId` (confirmado na especificação). A ligação ao jogador faz-se
+  por esse número, nunca por nome. Sem número, só se reutiliza um jogador que também não tenha
+  número FIDE e tenha exactamente o mesmo nome.
+- O `study:read` é opcional na especificação: as transmissões públicas não precisam de token.
+- **Licença:** a ajuda da Lichess diz que as partidas das transmissões oficiais são descarregáveis
+  publicamente e que a base de dados aberta é CC0. Não encontrei uma frase que defina a licença dos
+  PGN das transmissões. Confirmar antes de qualquer uso comercial.
+- **Por confirmar em uso real:** os cabeçalhos `WhiteElo`, `BlackElo`, `TimeControl`, `Round` e
+  `WhiteTitle`, que o exemplo da especificação não mostra. O comando diz quantas partidas trazem
+  ratings; sem `TimeControl`, o nome da transmissão decide o ritmo e o resto conta como clássico.
+- O formato do torneio é uma suposição pela forma do evento (2 jogadores: encontro; rondas pelo
+  menos iguais aos jogadores menos 1: todos contra todos; o resto: suíço). Só se decide quando o
+  torneio é criado.
+- Uma partida em curso fica como «em curso» e é actualizada quando se importa de novo, incluindo o
+  número de lances (que só se calcula uma vez ao gravar, por isso a importação passa-o sempre).
+- As ligações para a Lichess só se criam para partidas online: as das transmissões têm outro tipo
+  de identificador e a ligação estaria errada.
+- Os identificadores de partida das transmissões e das partidas online têm o mesmo formato (8
+  caracteres) e partilham o par (fonte, identificador). Uma colisão é improvável mas possível.
